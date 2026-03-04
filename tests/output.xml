@@ -1,0 +1,1157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.3 on win32)" generated="2026-03-04T15:52:35.754335" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\tests">
+<suite id="s1-s1" name="Auth" source="C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\tests\auth.robot">
+<kw name="Check API Health" owner="api_keywords" type="SETUP">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ping API" owner="api_keywords">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:38.012032" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/ping 
+ path_url=/ping 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:38.012538" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/ping 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:38 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Jmu5nnoRPPdSxIB%2FTk3HHRj4IihcwYizy1gyq3Du8mE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632358"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=Jmu5nnoRPPdSxIB%2FTk3HHRj4IihcwYizy1gyq3Du8mE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632358"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2026-03-04T15:52:38.013177" level="INFO">${get_health} = &lt;Response [201]&gt;</msg>
+<var>${get_health}</var>
+<arg>${base_url}/ping</arg>
+<arg>expected_status=201</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-03-04T15:52:36.260883" elapsed="1.752465"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${get_health}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:38.014303" elapsed="0.000784"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:36.260392" elapsed="1.754942"/>
+</kw>
+<arg>3 times</arg>
+<arg>2 seconds</arg>
+<arg>Ping API</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-03-04T15:52:36.258223" elapsed="1.757228"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:36.255931" elapsed="1.759742"/>
+</kw>
+<test id="s1-s1-t1" name="Auth - CreateToken using username and password" line="15">
+<kw name="Get Token" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:38.020593" level="INFO">${post_auth} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${post_auth}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:38.018768" elapsed="0.001966"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:39.562207" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '48', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2026-03-04T15:52:39.562427" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:39 GMT', 'Etag': 'W/"1b-z4OrZsqxN3Cz7p7SLycwtsl4P/E"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=k73CHFMpdOcTZB8blqPcubYHJdNoq3Y3wgK87%2B8IKf8%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632359"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=k73CHFMpdOcTZB8blqPcubYHJdNoq3Y3wgK87%2B8IKf8%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632359"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"a01c1461f66f8e7"} 
+ </msg>
+<msg time="2026-03-04T15:52:39.562697" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:38.021195" elapsed="1.541571"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:52:39.563068" elapsed="0.001190"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:39.565624" level="INFO">${token} = a01c1461f66f8e7</msg>
+<var>${token}</var>
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:39.564519" elapsed="0.001170"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2026-03-04T15:52:39.565824" elapsed="0.000105"/>
+</return>
+<msg time="2026-03-04T15:52:39.566222" level="INFO">${token} = a01c1461f66f8e7</msg>
+<var>${token}</var>
+<status status="PASS" start="2026-03-04T15:52:38.017883" elapsed="1.548397"/>
+</kw>
+<doc>Creates an auth token with using username and password.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:38.015891" elapsed="1.550937"/>
+</test>
+<test id="s1-s1-t2" name="Auth - Missing password" line="22">
+<kw name="Get Token With Missing Password" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:39.571211" level="INFO">${post_auth} = {'username': 'admin'}</msg>
+<var>${post_auth}</var>
+<arg>username=admin</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:39.570439" elapsed="0.000847"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:40.906049" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '21', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin"}' 
+ </msg>
+<msg time="2026-03-04T15:52:40.906259" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '28', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:40 GMT', 'Etag': 'W/"1c-J3EiwfZwVQjKTKvpvazUfTni8fI"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=INPcfRTKBK01VGIFnIUiX%2FlkR15eibbk89LvJbICqdI%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632360"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=INPcfRTKBK01VGIFnIUiX%2FlkR15eibbk89LvJbICqdI%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632360"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"reason":"Bad credentials"} 
+ </msg>
+<msg time="2026-03-04T15:52:40.906545" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:39.571531" elapsed="1.335116"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:40.906999" elapsed="0.000519"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:40.909171" level="INFO">${reason} = Bad credentials</msg>
+<var>${reason}</var>
+<arg>${response.json()}</arg>
+<arg>reason</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:40.907866" elapsed="0.001381"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${response.json()}[reason]</arg>
+<arg>Bad credentials</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:40.909539" elapsed="0.001478"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:39.569857" elapsed="1.341315"/>
+</kw>
+<doc>Returns a "Bad Credentials" message when the password is not provided.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:39.568530" elapsed="1.343213"/>
+</test>
+<test id="s1-s1-t3" name="Auth - Missing username" line="29">
+<kw name="Get Token With Missing Username" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:40.915877" level="INFO">${post_auth} = {'password': 'password123'}</msg>
+<var>${post_auth}</var>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:40.915094" elapsed="0.000866"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:42.355536" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '27', 'Content-Type': 'application/json'} 
+ body=b'{"password": "password123"}' 
+ </msg>
+<msg time="2026-03-04T15:52:42.355715" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '28', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:42 GMT', 'Etag': 'W/"1c-J3EiwfZwVQjKTKvpvazUfTni8fI"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=GN98HvtIYnQu0uDZruIqRq1eP%2BX5Na%2FbHj0OZFfjHSA%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632362"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=GN98HvtIYnQu0uDZruIqRq1eP%2BX5Na%2FbHj0OZFfjHSA%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632362"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"reason":"Bad credentials"} 
+ </msg>
+<msg time="2026-03-04T15:52:42.355990" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:40.916232" elapsed="1.439820"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:42.356369" elapsed="0.000431"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:42.358302" level="INFO">${reason} = Bad credentials</msg>
+<var>${reason}</var>
+<arg>${response.json()}</arg>
+<arg>reason</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:42.357050" elapsed="0.001325"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${response.json()}[reason]</arg>
+<arg>Bad credentials</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:42.358778" elapsed="0.002085"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:40.914532" elapsed="1.446514"/>
+</kw>
+<doc>Returns a "Bad Credentials" message when the username is not provided.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:40.913307" elapsed="1.448323"/>
+</test>
+<test id="s1-s1-t4" name="Auth - Missing username and password" line="36">
+<kw name="Get Token With Missing Credentials" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:42.365756" level="INFO">${post_auth} = {}</msg>
+<var>${post_auth}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:42.365103" elapsed="0.000724"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:43.876248" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '2', 'Content-Type': 'application/json'} 
+ body=b'{}' 
+ </msg>
+<msg time="2026-03-04T15:52:43.876502" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '28', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:43 GMT', 'Etag': 'W/"1c-J3EiwfZwVQjKTKvpvazUfTni8fI"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=G2TTiHLRY6QBTR1%2FG%2BJ3a6y6RdFCrrVovzFQE20JZOE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632363"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=G2TTiHLRY6QBTR1%2FG%2BJ3a6y6RdFCrrVovzFQE20JZOE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632363"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"reason":"Bad credentials"} 
+ </msg>
+<msg time="2026-03-04T15:52:43.876881" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:42.366072" elapsed="1.510900"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:43.877408" elapsed="0.000440"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:43.879164" level="INFO">${reason} = Bad credentials</msg>
+<var>${reason}</var>
+<arg>${response.json()}</arg>
+<arg>reason</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:43.878089" elapsed="0.001136"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${response.json()}[reason]</arg>
+<arg>Bad credentials</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:43.879440" elapsed="0.001358"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:42.364512" elapsed="1.516443"/>
+</kw>
+<doc>Returns a "Bad Credentials" message when the username and password are not provided.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:42.363093" elapsed="1.518374"/>
+</test>
+<status status="PASS" start="2026-03-04T15:52:35.872435" elapsed="8.010611"/>
+</suite>
+<suite id="s1-s2" name="Create Booking" source="C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\tests\create_booking.robot">
+<kw name="Check API Health" owner="api_keywords" type="SETUP">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ping API" owner="api_keywords">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:45.410736" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/ping 
+ path_url=/ping 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:45.410928" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/ping 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:45 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=de1Xcu1sFi6J1Di49yr%2BX%2FeqtRWkmniq0tNisqQp3s4%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632365"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=de1Xcu1sFi6J1Di49yr%2BX%2FeqtRWkmniq0tNisqQp3s4%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632365"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2026-03-04T15:52:45.411192" level="INFO">${get_health} = &lt;Response [201]&gt;</msg>
+<var>${get_health}</var>
+<arg>${base_url}/ping</arg>
+<arg>expected_status=201</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-03-04T15:52:43.898285" elapsed="1.512969"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${get_health}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:45.411540" elapsed="0.000383"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:43.897893" elapsed="1.514169"/>
+</kw>
+<arg>3 times</arg>
+<arg>2 seconds</arg>
+<arg>Ping API</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-03-04T15:52:43.896885" elapsed="1.515273"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:43.896444" elapsed="1.515839"/>
+</kw>
+<test id="s1-s2-t1" name="Booking - CreateBooking" line="10">
+<kw name="Create Booking" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:45.414992" level="INFO">${bookingdates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${bookingdates}</var>
+<arg>checkin=2018-01-01</arg>
+<arg>checkout=2019-01-01</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:45.414219" elapsed="0.000849"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:45.416450" level="INFO">${post_booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': '111', 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${post_booking}</var>
+<arg>firstname=Jim</arg>
+<arg>lastname=Brown</arg>
+<arg>totalprice=111</arg>
+<arg>depositpaid=${True}</arg>
+<arg>bookingdates=${bookingdates}</arg>
+<arg>additionalneeds=Breakfast</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:45.415321" elapsed="0.001210"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:46.809778" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '184', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Jim", "lastname": "Brown", "totalprice": "111", "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}' 
+ </msg>
+<msg time="2026-03-04T15:52:46.809965" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '197', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:46 GMT', 'Etag': 'W/"c5-NuFfoOAkEFQqgbhLwEiiicXrDns"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=54DKhCUFgoxRg0SdfXprO6fB6kfW%2FbCbWtGqd5SCCvU%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632366"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=54DKhCUFgoxRg0SdfXprO6fB6kfW%2FbCbWtGqd5SCCvU%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632366"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":1099,"booking":{"firstname":"Jim","lastname":"Brown","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}} 
+ </msg>
+<msg time="2026-03-04T15:52:46.810236" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/booking</arg>
+<arg>json=${post_booking}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:45.416840" elapsed="1.393457"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:46.811986" level="INFO">${booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': 111, 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${booking}</var>
+<arg>${response.json()}</arg>
+<arg>booking</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.810715" elapsed="0.001360"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[firstname]</arg>
+<arg>Jim</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.812353" elapsed="0.000727"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[lastname]</arg>
+<arg>Brown</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.813309" elapsed="0.000605"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-03-04T15:52:46.814692" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${booking}[totalprice]</arg>
+<arg>111</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.814164" elapsed="0.000650"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${booking}[depositpaid]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.815022" elapsed="0.000555"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[additionalneeds]</arg>
+<arg>Breakfast</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.815793" elapsed="0.000584"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:46.816967" level="INFO">${dates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${dates}</var>
+<arg>${booking}</arg>
+<arg>bookingdates</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.816595" elapsed="0.000432"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkin]</arg>
+<arg>2018-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.817259" elapsed="0.000770"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkout]</arg>
+<arg>2019-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.818392" elapsed="0.000707"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.819350" elapsed="0.001224"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:46.822109" level="INFO">${booking_id} = 1099</msg>
+<var>${booking_id}</var>
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.820906" elapsed="0.001274"/>
+</kw>
+<return>
+<value>${booking_id}</value>
+<status status="PASS" start="2026-03-04T15:52:46.822323" elapsed="0.000109"/>
+</return>
+<msg time="2026-03-04T15:52:46.822744" level="INFO">${booking_id} = 1099</msg>
+<var>${booking_id}</var>
+<status status="PASS" start="2026-03-04T15:52:45.413688" elapsed="1.409113"/>
+</kw>
+<doc>Creates a new booking in the API.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:45.412402" elapsed="1.410983"/>
+</test>
+<status status="PASS" start="2026-03-04T15:52:43.885141" elapsed="2.939899"/>
+</suite>
+<suite id="s1-s3" name="Delete Booking" source="C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\tests\delete_booking.robot">
+<kw name="Check API Health" owner="api_keywords" type="SETUP">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ping API" owner="api_keywords">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:48.485948" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/ping 
+ path_url=/ping 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:48.486305" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/ping 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:48 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=wOeX0D3bphWprbWscKdIZTbI%2Biqn0zy%2BVVxJvxcPHmw%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632368"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=wOeX0D3bphWprbWscKdIZTbI%2Biqn0zy%2BVVxJvxcPHmw%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632368"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2026-03-04T15:52:48.486704" level="INFO">${get_health} = &lt;Response [201]&gt;</msg>
+<var>${get_health}</var>
+<arg>${base_url}/ping</arg>
+<arg>expected_status=201</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.841084" elapsed="1.645719"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${get_health}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:48.487277" elapsed="0.000652"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:46.840733" elapsed="1.647479"/>
+</kw>
+<arg>3 times</arg>
+<arg>2 seconds</arg>
+<arg>Ping API</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-03-04T15:52:46.839731" elapsed="1.648619"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:46.839164" elapsed="1.649366"/>
+</kw>
+<test id="s1-s3-t1" name="Booking - DeleteBooking" line="10">
+<kw name="Create Booking" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:48.492427" level="INFO">${bookingdates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${bookingdates}</var>
+<arg>checkin=2018-01-01</arg>
+<arg>checkout=2019-01-01</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:48.491597" elapsed="0.000915"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:48.493880" level="INFO">${post_booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': '111', 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${post_booking}</var>
+<arg>firstname=Jim</arg>
+<arg>lastname=Brown</arg>
+<arg>totalprice=111</arg>
+<arg>depositpaid=${True}</arg>
+<arg>bookingdates=${bookingdates}</arg>
+<arg>additionalneeds=Breakfast</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:48.492835" elapsed="0.001113"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:50.019777" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '184', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Jim", "lastname": "Brown", "totalprice": "111", "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}' 
+ </msg>
+<msg time="2026-03-04T15:52:50.019981" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '197', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:50 GMT', 'Etag': 'W/"c5-xsvowDH2ZTksjsjwmr+G5+iMUGM"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=VY9bRf9BdueqFgXdleF%2Fnin77%2Fdq9UdJBPmS8p0w7zo%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632370"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=VY9bRf9BdueqFgXdleF%2Fnin77%2Fdq9UdJBPmS8p0w7zo%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632370"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":1129,"booking":{"firstname":"Jim","lastname":"Brown","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}} 
+ </msg>
+<msg time="2026-03-04T15:52:50.020255" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/booking</arg>
+<arg>json=${post_booking}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:48.494260" elapsed="1.526056"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:50.021795" level="INFO">${booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': 111, 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${booking}</var>
+<arg>${response.json()}</arg>
+<arg>booking</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.020634" elapsed="0.001224"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[firstname]</arg>
+<arg>Jim</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.022086" elapsed="0.000675"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[lastname]</arg>
+<arg>Brown</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.023020" elapsed="0.000635"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-03-04T15:52:50.024374" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${booking}[totalprice]</arg>
+<arg>111</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.023866" elapsed="0.000633"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${booking}[depositpaid]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.024709" elapsed="0.000539"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[additionalneeds]</arg>
+<arg>Breakfast</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.025456" elapsed="0.000608"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:50.026682" level="INFO">${dates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${dates}</var>
+<arg>${booking}</arg>
+<arg>bookingdates</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.026288" elapsed="0.000455"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkin]</arg>
+<arg>2018-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.026961" elapsed="0.000663"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkout]</arg>
+<arg>2019-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.027859" elapsed="0.000626"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.028829" elapsed="0.001114"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:50.031177" level="INFO">${booking_id} = 1129</msg>
+<var>${booking_id}</var>
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.030177" elapsed="0.001064"/>
+</kw>
+<return>
+<value>${booking_id}</value>
+<status status="PASS" start="2026-03-04T15:52:50.031355" elapsed="0.000076"/>
+</return>
+<msg time="2026-03-04T15:52:50.031711" level="INFO">${booking_id} = 1129</msg>
+<var>${booking_id}</var>
+<status status="PASS" start="2026-03-04T15:52:48.490874" elapsed="1.540892"/>
+</kw>
+<kw name="Get Token" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:50.034359" level="INFO">${post_auth} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${post_auth}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.033360" elapsed="0.001100"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:51.637859" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '48', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2026-03-04T15:52:51.638081" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:51 GMT', 'Etag': 'W/"1b-GH+4GUSvZ7hDrX1mIcx3gkikPKk"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=aR9viPJrb94NG1H4kNvunqU1y7eJ3vbNIGQq1IMVm2Q%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632371"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=aR9viPJrb94NG1H4kNvunqU1y7eJ3vbNIGQq1IMVm2Q%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632371"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"855e062af219ec1"} 
+ </msg>
+<msg time="2026-03-04T15:52:51.638447" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:50.034784" elapsed="1.603788"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:52:51.638962" elapsed="0.001289"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:51.641455" level="INFO">${token} = 855e062af219ec1</msg>
+<var>${token}</var>
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:51.640475" elapsed="0.001040"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2026-03-04T15:52:51.641636" elapsed="0.000072"/>
+</return>
+<msg time="2026-03-04T15:52:51.641994" level="INFO">${token} = 855e062af219ec1</msg>
+<var>${token}</var>
+<status status="PASS" start="2026-03-04T15:52:50.032645" elapsed="1.609410"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:51.643755" level="INFO">${headers} = {'Cookie': 'token=855e062af219ec1'}</msg>
+<var>${headers}</var>
+<arg>Cookie=token=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:51.642766" elapsed="0.001060"/>
+</kw>
+<kw name="Delete Booking" owner="api_keywords">
+<kw name="DELETE" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:53.010501" level="INFO">DELETE Request : url=https://restful-booker.herokuapp.com/booking/1129 
+ path_url=/booking/1129 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Cookie': 'token=855e062af219ec1', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:53.010684" level="INFO">DELETE Response : url=https://restful-booker.herokuapp.com/booking/1129 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:53 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=4tBxsYzJwoRfu365qNR9uktgFUdsmLaYFtW8TZzxS0A%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632373"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=4tBxsYzJwoRfu365qNR9uktgFUdsmLaYFtW8TZzxS0A%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632373"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2026-03-04T15:52:53.010956" level="INFO">${delete_booking} = &lt;Response [201]&gt;</msg>
+<var>${delete_booking}</var>
+<arg>${base_url}/booking/${booking_id}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a DELETE request.</doc>
+<status status="PASS" start="2026-03-04T15:52:51.648364" elapsed="1.362653"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${delete_booking}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:53.011345" elapsed="0.000394"/>
+</kw>
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:54.367737" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/booking/1129 
+ path_url=/booking/1129 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:54.367962" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/booking/1129 
+ status=404, reason=Not Found 
+ headers={'Content-Length': '9', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:54 GMT', 'Etag': 'W/"9-0gXL1ngzMqISxa6S1zx3F4wtLyg"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=QQlLF6E6PGVTYKRZ2cj6ovGjskW0y1STlalL75DI%2Fqo%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632374"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=QQlLF6E6PGVTYKRZ2cj6ovGjskW0y1STlalL75DI%2Fqo%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632374"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Not Found 
+ </msg>
+<msg time="2026-03-04T15:52:54.368307" level="INFO">${get_bookingId} = &lt;Response [404]&gt;</msg>
+<var>${get_bookingId}</var>
+<arg>${base_url}/booking/${booking_id}</arg>
+<arg>expected_status=404</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-03-04T15:52:53.011977" elapsed="1.356405"/>
+</kw>
+<arg>${booking_id}</arg>
+<arg>${headers}</arg>
+<status status="PASS" start="2026-03-04T15:52:51.647315" elapsed="2.721274"/>
+</kw>
+<doc>Deletes a booking from the API. Requires an authorization token to be set in the header or a Basic auth header.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:48.488698" elapsed="5.880563"/>
+</test>
+<status status="PASS" start="2026-03-04T15:52:46.827411" elapsed="7.543317"/>
+</suite>
+<suite id="s1-s4" name="Update Booking" source="C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\tests\update_booking.robot">
+<kw name="Check API Health" owner="api_keywords" type="SETUP">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ping API" owner="api_keywords">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:55.857820" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/ping 
+ path_url=/ping 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-03-04T15:52:55.857990" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/ping 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:55 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=FOyVMuvkZYjKn89xYWrxU%2BDxhjajKLJPhWuhbnHj6DY%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632375"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=FOyVMuvkZYjKn89xYWrxU%2BDxhjajKLJPhWuhbnHj6DY%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632375"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2026-03-04T15:52:55.858273" level="INFO">${get_health} = &lt;Response [201]&gt;</msg>
+<var>${get_health}</var>
+<arg>${base_url}/ping</arg>
+<arg>expected_status=201</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-03-04T15:52:54.385736" elapsed="1.472597"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${get_health}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:52:55.858628" elapsed="0.000413"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:54.385402" elapsed="1.473803"/>
+</kw>
+<arg>3 times</arg>
+<arg>2 seconds</arg>
+<arg>Ping API</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-03-04T15:52:54.384482" elapsed="1.474817"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:54.384065" elapsed="1.475362"/>
+</kw>
+<test id="s1-s4-t1" name="Booking - UpdateBooking" line="10">
+<kw name="Create Booking" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:55.862152" level="INFO">${bookingdates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${bookingdates}</var>
+<arg>checkin=2018-01-01</arg>
+<arg>checkout=2019-01-01</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:55.861391" elapsed="0.000829"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:55.863382" level="INFO">${post_booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': '111', 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${post_booking}</var>
+<arg>firstname=Jim</arg>
+<arg>lastname=Brown</arg>
+<arg>totalprice=111</arg>
+<arg>depositpaid=${True}</arg>
+<arg>bookingdates=${bookingdates}</arg>
+<arg>additionalneeds=Breakfast</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:55.862454" elapsed="0.000990"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:57.471653" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '184', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Jim", "lastname": "Brown", "totalprice": "111", "depositpaid": true, "bookingdates": {"checkin": "2018-01-01", "checkout": "2019-01-01"}, "additionalneeds": "Breakfast"}' 
+ </msg>
+<msg time="2026-03-04T15:52:57.472018" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '197', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:52:57 GMT', 'Etag': 'W/"c5-83R3u6EHx+CvNjvdWRrM44TAJfs"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=0lF8xW2JdfklQ%2F9pGNFUXgs9oFFP6CfmWhnBFKNisO0%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632377"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=0lF8xW2JdfklQ%2F9pGNFUXgs9oFFP6CfmWhnBFKNisO0%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632377"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":1190,"booking":{"firstname":"Jim","lastname":"Brown","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2019-01-01"},"additionalneeds":"Breakfast"}} 
+ </msg>
+<msg time="2026-03-04T15:52:57.472537" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/booking</arg>
+<arg>json=${post_booking}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:55.863690" elapsed="1.608954"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:57.475043" level="INFO">${booking} = {'firstname': 'Jim', 'lastname': 'Brown', 'totalprice': 111, 'depositpaid': True, 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2019-01-01'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${booking}</var>
+<arg>${response.json()}</arg>
+<arg>booking</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.473118" elapsed="0.002064"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[firstname]</arg>
+<arg>Jim</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.475658" elapsed="0.001248"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[lastname]</arg>
+<arg>Brown</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.477518" elapsed="0.001176"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-03-04T15:52:57.480067" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${booking}[totalprice]</arg>
+<arg>111</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.479120" elapsed="0.001156"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${booking}[depositpaid]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.480650" elapsed="0.000951"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${booking}[additionalneeds]</arg>
+<arg>Breakfast</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.482013" elapsed="0.001035"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:57.484113" level="INFO">${dates} = {'checkin': '2018-01-01', 'checkout': '2019-01-01'}</msg>
+<var>${dates}</var>
+<arg>${booking}</arg>
+<arg>bookingdates</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.483440" elapsed="0.000904"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkin]</arg>
+<arg>2018-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.484870" elapsed="0.001257"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${dates}[checkout]</arg>
+<arg>2019-01-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.486606" elapsed="0.001202"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.488302" elapsed="0.001948"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:52:57.492809" level="INFO">${booking_id} = 1190</msg>
+<var>${booking_id}</var>
+<arg>${response.json()}</arg>
+<arg>bookingid</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.490695" elapsed="0.002254"/>
+</kw>
+<return>
+<value>${booking_id}</value>
+<status status="PASS" start="2026-03-04T15:52:57.493260" elapsed="0.000139"/>
+</return>
+<msg time="2026-03-04T15:52:57.493937" level="INFO">${booking_id} = 1190</msg>
+<var>${booking_id}</var>
+<status status="PASS" start="2026-03-04T15:52:55.860851" elapsed="1.633186"/>
+</kw>
+<kw name="Create Authenticated Session" owner="api_keywords">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-03-04T15:52:57.497310" level="INFO">${auth} = ['admin', 'password123']</msg>
+<var>${auth}</var>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.496029" elapsed="0.001407"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-03-04T15:52:57.499051" level="INFO">Creating Session using : alias=mysession, url=https://restful-booker.herokuapp.com, headers={},                     cookies={}, auth=&lt;requests.auth.HTTPBasicAuth object at 0x000002A546663620&gt;, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${base_url}</arg>
+<arg>auth=${auth}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-03-04T15:52:57.497894" elapsed="0.001714"/>
+</kw>
+<status status="PASS" start="2026-03-04T15:52:57.495035" elapsed="0.004836"/>
+</kw>
+<kw name="Get Token" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:52:57.503714" level="INFO">${post_auth} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${post_auth}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.501636" elapsed="0.002210"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-03-04T15:53:01.925444" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '48', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2026-03-04T15:53:01.925707" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:53:02 GMT', 'Etag': 'W/"1b-C8+hpCs7BSqRTPh73ZCUixV0xno"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=eldvqwqw4n5I3%2FNPGdie%2B1pxOgwKADTz0U7AVJeC2n8%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632382"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=eldvqwqw4n5I3%2FNPGdie%2B1pxOgwKADTz0U7AVJeC2n8%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632382"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"d3f9a3024c301be"} 
+ </msg>
+<msg time="2026-03-04T15:53:01.926163" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/auth</arg>
+<arg>json=${post_auth}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-03-04T15:52:57.504251" elapsed="4.422015"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.926690" elapsed="0.002021"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:01.931007" level="INFO">${token} = d3f9a3024c301be</msg>
+<var>${token}</var>
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.929209" elapsed="0.001893"/>
+</kw>
+<return>
+<value>${token}</value>
+<status status="PASS" start="2026-03-04T15:53:01.931269" elapsed="0.000103"/>
+</return>
+<msg time="2026-03-04T15:53:01.931840" level="INFO">${token} = d3f9a3024c301be</msg>
+<var>${token}</var>
+<status status="PASS" start="2026-03-04T15:52:57.500728" elapsed="4.431201"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:53:01.949235" level="INFO">${headers} = {'Cookie': 'token=d3f9a3024c301be'}</msg>
+<var>${headers}</var>
+<arg>Cookie=token=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.947392" elapsed="0.001995"/>
+</kw>
+<kw name="Update Booking" owner="api_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:53:01.953575" level="INFO">${bookingdates} = {'checkin': '2011-02-01', 'checkout': '2011-02-01'}</msg>
+<var>${bookingdates}</var>
+<arg>checkin=2011-02-01</arg>
+<arg>checkout=2011-02-01</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.952505" elapsed="0.001176"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-04T15:53:01.955466" level="INFO">${update_booking} = {'firstname': 'Method', 'lastname': 'Man', 'totalprice': '222', 'depositpaid': False, 'bookingdates': {'checkin': '2011-02-01', 'checkout': '2011-02-01'}, 'additionalneeds': 'Lunch'}</msg>
+<var>${update_booking}</var>
+<arg>firstname=Method</arg>
+<arg>lastname=Man</arg>
+<arg>totalprice=222</arg>
+<arg>depositpaid=${False}</arg>
+<arg>bookingdates=${bookingdates}</arg>
+<arg>additionalneeds=Lunch</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.954068" elapsed="0.001504"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-03-04T15:53:03.170535" level="INFO">PUT Request : url=https://restful-booker.herokuapp.com/booking/1190 
+ path_url=/booking/1190 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Cookie': 'token=d3f9a3024c301be', 'Content-Length': '182', 'Content-Type': 'application/json', 'Authorization': 'Basic YWRtaW46cGFzc3dvcmQxMjM='} 
+ body=b'{"firstname": "Method", "lastname": "Man", "totalprice": "222", "depositpaid": false, "bookingdates": {"checkin": "2011-02-01", "checkout": "2011-02-01"}, "additionalneeds": "Lunch"}' 
+ </msg>
+<msg time="2026-03-04T15:53:03.171016" level="INFO">PUT Response : url=https://restful-booker.herokuapp.com/booking/1190 
+ status=200, reason=OK 
+ headers={'Content-Length': '166', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Wed, 04 Mar 2026 13:53:03 GMT', 'Etag': 'W/"a6-KdLJ8b6/liC2DWJlHGBCndS3YwY"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=hkL6s30eajVnHA91b%2Biq7OlGkPg1S7L8Tq873YL0RYE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1772632383"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=hkL6s30eajVnHA91b%2Biq7OlGkPg1S7L8Tq873YL0RYE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1772632383"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"Method","lastname":"Man","totalprice":222,"depositpaid":false,"bookingdates":{"checkin":"2011-02-01","checkout":"2011-02-01"},"additionalneeds":"Lunch"} 
+ </msg>
+<msg time="2026-03-04T15:53:03.172525" level="INFO">C:\Users\Dragos\Desktop\automation-framework\restful-booker-api-robot\qaenv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-03-04T15:53:03.182724" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>mysession</arg>
+<arg>/booking/${booking_id}</arg>
+<arg>json=${update_booking}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-03-04T15:53:01.955970" elapsed="1.226883"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.183317" elapsed="0.001422"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.188133" level="INFO">${firstname} = Method</msg>
+<var>${firstname}</var>
+<arg>${resp.json()}</arg>
+<arg>firstname</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.185421" elapsed="0.002873"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.191800" level="INFO">${lastname} = Man</msg>
+<var>${lastname}</var>
+<arg>${resp.json()}</arg>
+<arg>lastname</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.188730" elapsed="0.003203"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.194460" level="INFO">${totalprice} = 222</msg>
+<var>${totalprice}</var>
+<arg>${resp.json()}</arg>
+<arg>totalprice</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.192502" elapsed="0.002106"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.197674" level="INFO">${depositpaid} = False</msg>
+<var>${depositpaid}</var>
+<arg>${resp.json()}</arg>
+<arg>depositpaid</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.195154" elapsed="0.002662"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.200725" level="INFO">${needs} = Lunch</msg>
+<var>${needs}</var>
+<arg>${resp.json()}</arg>
+<arg>additionalneeds</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.198299" elapsed="0.002548"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${firstname}</arg>
+<arg>Method</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.201280" elapsed="0.001218"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${lastname}</arg>
+<arg>Man</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.202963" elapsed="0.001220"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-03-04T15:53:03.205597" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${totalprice}</arg>
+<arg>222</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.204618" elapsed="0.001166"/>
+</kw>
+<kw name="Should Not Be True" owner="BuiltIn">
+<arg>${depositpaid}</arg>
+<doc>Fails if the given condition is true.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.206388" elapsed="0.001102"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${needs}</arg>
+<arg>Lunch</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.207863" elapsed="0.001076"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.211390" level="INFO">${dates} = {'checkin': '2011-02-01', 'checkout': '2011-02-01'}</msg>
+<var>${dates}</var>
+<arg>${resp.json()}</arg>
+<arg>bookingdates</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.209387" elapsed="0.002129"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.212670" level="INFO">${checkin} = 2011-02-01</msg>
+<var>${checkin}</var>
+<arg>${dates}</arg>
+<arg>checkin</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.211912" elapsed="0.000859"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.214393" level="INFO">${checkout} = 2011-02-01</msg>
+<var>${checkout}</var>
+<arg>${dates}</arg>
+<arg>checkout</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.213579" elapsed="0.000920"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${checkin}</arg>
+<arg>2011-02-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.214883" elapsed="0.001661"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${checkout}</arg>
+<arg>2011-02-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.217357" elapsed="0.001509"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.222709" level="INFO">${dates} = {'checkin': '2011-02-01', 'checkout': '2011-02-01'}</msg>
+<var>${dates}</var>
+<arg>${resp.json()}</arg>
+<arg>bookingdates</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.219365" elapsed="0.003461"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.224032" level="INFO">${checkin} = 2011-02-01</msg>
+<var>${checkin}</var>
+<arg>${bookingdates}</arg>
+<arg>checkin</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.223229" elapsed="0.000949"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-03-04T15:53:03.225845" level="INFO">${checkout} = 2011-02-01</msg>
+<var>${checkout}</var>
+<arg>${bookingdates}</arg>
+<arg>checkout</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.224814" elapsed="0.001145"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${checkin}</arg>
+<arg>2011-02-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.226377" elapsed="0.001600"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${checkout}</arg>
+<arg>2011-02-01</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-04T15:53:03.228600" elapsed="0.001215"/>
+</kw>
+<arg>${booking_id}</arg>
+<arg>${headers}</arg>
+<status status="PASS" start="2026-03-04T15:53:01.951400" elapsed="1.278675"/>
+</kw>
+<doc>Updates a current booking.</doc>
+<tag>REGRESSION</tag>
+<status status="PASS" start="2026-03-04T15:52:55.859544" elapsed="7.445450"/>
+</test>
+<status status="PASS" start="2026-03-04T15:52:54.372634" elapsed="8.989393"/>
+</suite>
+<status status="PASS" start="2026-03-04T15:52:35.760478" elapsed="27.634069"/>
+</suite>
+<statistics>
+<total>
+<stat pass="7" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="7" fail="0" skip="0">REGRESSION</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="7" fail="0" skip="0">Tests</stat>
+<stat name="Auth" id="s1-s1" pass="4" fail="0" skip="0">Tests.Auth</stat>
+<stat name="Create Booking" id="s1-s2" pass="1" fail="0" skip="0">Tests.Create Booking</stat>
+<stat name="Delete Booking" id="s1-s3" pass="1" fail="0" skip="0">Tests.Delete Booking</stat>
+<stat name="Update Booking" id="s1-s4" pass="1" fail="0" skip="0">Tests.Update Booking</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
